@@ -1,7 +1,7 @@
-const DIRS=['csv_client','csv_logic','sc','tilemaps','locations'];let APK=new Map;
-async function readApk(file){const b=new Uint8Array(await file.arrayBuffer()),v=new DataView(b.buffer);let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('APK ?');
+const DIRS=['csv_client','csv_logic','sc','tilemaps','locations','sfx','music'];let APK=new Map;
+async function readApk(file,re=/^assets\/(?:.*\/)?(csv_client|csv_logic|sc|tilemaps|locations|sfx|music)\/.+$/){const b=new Uint8Array(await file.arrayBuffer()),v=new DataView(b.buffer);let e=b.length-22;while(e>=0&&v.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw Error('APK ?');
 const out=new Map;let o=v.getUint32(e+16,true);for(let i=v.getUint16(e+10,true);i--;){const method=v.getUint16(o+10,true),size=v.getUint32(o+20,true),nl=v.getUint16(o+28,true),local=v.getUint32(o+42,true),name=new TextDecoder().decode(b.subarray(o+46,o+46+nl));
-o+=46+nl+v.getUint16(o+30,true)+v.getUint16(o+32,true);const m=name.match(/^assets\/(?:.*\/)?(csv_client|csv_logic|sc|tilemaps|locations)\/.+$/);if(!m)continue;
+o+=46+nl+v.getUint16(o+30,true)+v.getUint16(o+32,true);const m=name.match(re);if(!m)continue;
 const start=local+30+v.getUint16(local+26,true)+v.getUint16(local+28,true);let d=b.slice(start,start+size);if(method===8)d=new Uint8Array(await new Response(new Blob([d]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());out.set(name,{dir:m[1],data:d})}return out}
 async function openApk(file){if(!leave())return;const files=await readApk(file),missing=DIRS.filter(d=>![...files.values()].some(f=>f.dir===d));if(!files.size)return alert(tr('Aucun dossier du jeu dans assets.|No game folder in assets.'));
 reset();APK=files;const pname=file.name.replace(/\.apk$/i,'');for(const[path,f]of files){const name=path.split('/').pop(),x=new File([f.data],name);if(f.dir==='sc')addSC([x]);else if(f.dir.startsWith('csv')&&path.endsWith('/'+f.dir+'/'+name)&&name.endsWith('.csv')){SIDE[name.slice(0,-4)]=f.dir;await load(x)}}
@@ -94,7 +94,7 @@ const shot=await fill(file,s.edits.get(model+':0')||render(s,model,0)),id=1+Math
 addClip(s,name,id,model);const c=s.doc.clips.get(id);c.frames=[{...c.frames[0]}];(s.dirty||=new Set).add(id);s.edits.set(id+':0',shot);s.force=true;await saveGfx();anim(n,name,id,0)}
 const listSC=openSC;openSC=async function(n){await listSC(n);const s=SCF[n];if(!s.doc)return;const usable=s.doc.ex.filter(([,id])=>s.doc.clips.get(id)?.frames.length);
 const model=el('select',{},...usable.map(([x,id])=>el('option',{value:id,textContent:x})));
-M.querySelector('h2').after(el('label',{},tr('Modèle (taille et cadrage)|Template (size and framing)'),model),imgButton('+ Nouvel élément avec une image|+ New item from an image',f=>newItem(n,+model.value,f),'go'))};
+M.querySelector('h2').after(el('details',{},el('summary',{textContent:tr('＋ Nouvel élément avec une image|＋ New item from an image')}),el('label',{},tr('Modèle (taille et cadrage)|Template (size and framing)'),model),imgButton('Choisir l’image|Choose the image',f=>newItem(n,+model.value,f),'go')))};
 const oldAnim=anim;anim=function(n,name,id,f){oldAnim(n,name,id,f);const s=SCF[n],c=s.doc.clips.get(id);if(!c)return;
 M.querySelector('h2').after(el('div',{className:'r'},btn(tr('Renommer|Rename'),()=>renameItem(n,name,id)),btn(tr('Dupliquer|Duplicate'),()=>duplicate(n,id)),
 imgButton('Remplacer l’image|Replace image',async file=>{s.edits.set(id+':'+f,await fill(file,s.edits.get(id+':'+f)||render(s,id,f)));s.force=true;await saveGfx();anim(n,name,id,f)}),
