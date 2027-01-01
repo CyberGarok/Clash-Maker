@@ -1,4 +1,4 @@
-const C='cm-24';
+const C='cm-26';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','sc.js','lzma.js','pages.js','model3d.js','scw.js','csv.js','actions.js','audio.js','apk.js','sign.js','sctx.js','odin.js'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(clients.claim()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!(e.request.url.startsWith(self.location.origin)||e.request.url.startsWith('https://cdn.jsdelivr.net/')))return;

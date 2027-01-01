@@ -40,7 +40,7 @@ out[name]=add(data)}cache.set(id,out);return out};
 const meshes=prims.map(m=>({primitives:m.filter(x=>x.o).map(x=>({attributes:attributes(x.o),indices:keep(x.idx),material:x.mat<0?undefined:x.mat}))}));
 const animations=ext.animation?[odinAnim(ext.animation,values,add)]:[];
 const j={nodes,meshes,skins,animations,materials:ext.materials||[],textures:[],images:[]};
-return{j,acc:i=>acc[i].data,bytes:()=>new ArrayBuffer(0)}}
+return{rig:true,j,acc:i=>acc[i].data,bytes:()=>new ArrayBuffer(0)}}
 // animation : 10 valeurs par image et par os (position, rotation, échelle)
 function odinAnim(an,values,add){const spf=1/(an.frameRate||30),total=an.keyframesCount||an.keyframeCount||1,tracks=[];
 if(an.packed){const P=an.packed,data=values(P.dataAccessor),base=values(P.nodeAccessor),rot=P.uintAccessor==null?null:values(P.uintAccessor),stride=rot?8:12,cont=!!rot;
