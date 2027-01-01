@@ -70,7 +70,7 @@ const oldHome=home;home=async function(){await oldHome();const h=M.querySelector
 M.querySelector('h1').after(el('label',{className:'b go apk'},tr('📦 Ouvrir un APK|📦 Open an APK'),el('input',{type:'file',accept:'.apk',hidden:true,onchange:e=>busy(()=>openApk(e.target.files[0]))})))};
 const oldBar=bar;bar=function(){M.classList.remove('fs');oldBar()};
 document.head.append(el('style',{textContent:'label.b{background:var(--card);border:1px solid var(--ln);border-radius:2px;padding:9px 12px;color:var(--ink);cursor:pointer;text-align:center}label.b.go{background:var(--go);color:#162008;font-weight:700}label.apk{display:block;width:100%;box-sizing:border-box;padding:28px 12px;font-size:1.4rem;margin:0 0 12px}.fs{position:fixed;inset:0;z-index:50;background:#2b2b2e;overflow:auto;display:flex;flex-direction:column;padding:4px;max-width:none;margin:0}.fs>*{flex:none;margin:2px 0}.fs>iframe{flex:1 0 65vh;height:auto!important}.fs .strip{flex-wrap:nowrap;overflow-x:auto}'}));
-home();
+
 
 function addClip(s,name,id,src,fps){const d=s.doc,g=d.clips.get(src).g,b=g.b.slice();b[0]=id&255;b[1]=id>>8;if(fps)b[2]=fps;const tag={t:g.t,b};
 d.tags.splice(d.tags.map(t=>CLIPS.includes(t.t)).lastIndexOf(true)+1,0,tag);d.clips.set(id,parseClip(tag));

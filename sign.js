@@ -80,5 +80,5 @@ projCard=function(n){const img=store('cmImg_'+n),open=btn('',()=>reopen(n),'t');
 const signBar=bar;bar=function(){signBar();if(APK.size)for(const b of H.querySelectorAll('button'))if(b.textContent===L('export'))b.replaceWith(btn(tr('Exporter (APK)|Export (APK)'),()=>busy(async()=>{persist();await saveGfx();await buildApk()})))};
 home=async function(){bar();M.replaceChildren(el('h1',{textContent:'CLASH MAKER'}),el('label',{className:'b go apk'},tr('📦 Ouvrir un APK|📦 Open an APK'),el('input',{type:'file',accept:'.apk',hidden:true,onchange:e=>{const f=e.target.files[0];e.target.value='';if(f)busy(()=>openApk(f))}})),el('h3',{textContent:tr('Mes projets|My projects')}),el('div',{className:'g'},...(store('cmRecent')||[]).map(projCard)));for(const b of H.querySelectorAll('button'))if(b.textContent!==L('install'))b.remove()};
 const plainOpenSC=openSC;openSC=async function(n,...a){await plainOpenSC(n,...a);M.append(btn(tr('🗑 Supprimer ce .sc|🗑 Delete this .sc'),async()=>{if(!confirm(tr('Supprimer ce .sc ? Le jeu peut planter s’il s’en sert. |Delete this .sc? The game may crash if it uses it. ')+n))return;await removeSC(n);await saveGfx();gfx()},'bad'))};
-home();setTimeout(home,400);
+home();
 window.manage=manage;window.buildApk=buildApk;}
